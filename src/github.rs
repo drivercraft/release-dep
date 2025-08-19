@@ -1,9 +1,9 @@
-use anyhow::{Result, bail};
+use anyhow::{bail, Result};
 use reqwest::Client;
 use semver::Version;
 use serde::Deserialize;
 
-use crate::{OneConfig, ReleaseDep, RepoProvider, download_binary};
+use crate::{download_binary, OneConfig, ReleaseDep, RepoProvider};
 
 #[allow(unused)]
 #[derive(Debug, Deserialize)]
@@ -109,39 +109,39 @@ pub async fn github_get_release(config: OneConfig) -> Result<ReleaseDep> {
 
             if let Ok(release_version) = Version::parse(version_str) {
                 if config.version.matches(&release_version) {
-                println!(
-                    "Found compatible version: {release_version} (requested: {})",
-                    config.version
-                );
+                    println!(
+                        "Found compatible version: {release_version} (requested: {})",
+                        config.version
+                    );
 
-                // 查找与 package 名称匹配的 binary asset
-                for asset in &release.assets {
-                    if asset.name.contains(&config.package) {
-                        println!("Found matching asset: {}", asset.name);
+                    // 查找与 package 名称匹配的 binary asset
+                    for asset in &release.assets {
+                        if asset.name.contains(&config.package) {
+                            println!("Found matching asset: {}", asset.name);
 
-                        // 下载二进制文件
-                        let download_dir =
-                            config.download_dir.as_ref().map(|p| p.to_str().unwrap());
-                        let binary_path = download_binary(
-                            &client,
-                            &asset.browser_download_url,
-                            &asset.name,
-                            download_dir,
-                            RepoProvider::Github,
-                        )
-                        .await?;
+                            // 下载二进制文件
+                            let download_dir =
+                                config.download_dir.as_ref().map(|p| p.to_str().unwrap());
+                            let binary_path = download_binary(
+                                &client,
+                                &asset.browser_download_url,
+                                &asset.name,
+                                download_dir,
+                                RepoProvider::Github,
+                            )
+                            .await?;
 
-                        println!("Successfully found and downloaded release on page {page}");
-                        return Ok(ReleaseDep {
-                            name: config.package.clone(),
-                            version: release_version,
-                            binary: binary_path,
-                        });
+                            println!("Successfully found and downloaded release on page {page}");
+                            return Ok(ReleaseDep {
+                                name: config.package.clone(),
+                                version: release_version,
+                                binary: binary_path,
+                            });
+                        }
                     }
-                }
 
-                // 如果没有找到匹配的 asset，尝试下一个 release
-                println!("No matching binary found for release {}", release.tag_name);
+                    // 如果没有找到匹配的 asset，尝试下一个 release
+                    println!("No matching binary found for release {}", release.tag_name);
                 }
             }
         }

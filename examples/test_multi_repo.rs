@@ -1,6 +1,6 @@
 use std::time::Duration;
 
-use release_dep::{Config, get_release};
+use release_dep::{get_release, Config};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     println!("Testing multiple repositories with concurrent fetch and timeout...");

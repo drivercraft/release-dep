@@ -1,9 +1,9 @@
-use anyhow::{Result, bail};
+use anyhow::{bail, Result};
 use reqwest::Client;
 use semver::Version;
 use serde::Deserialize;
 
-use crate::{OneConfig, ReleaseDep, RepoProvider, download_binary};
+use crate::{download_binary, OneConfig, ReleaseDep, RepoProvider};
 
 #[allow(unused)]
 #[derive(Debug, Deserialize)]

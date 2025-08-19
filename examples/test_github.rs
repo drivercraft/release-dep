@@ -1,4 +1,4 @@
-use release_dep::{Config, get_release};
+use release_dep::{get_release, Config};
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let config = Config {

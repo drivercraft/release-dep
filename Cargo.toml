@@ -1,14 +1,13 @@
 [package]
-name = "release-dep"
 authors = ["周睿 <zrufo747@outlook.com>"]
 categories = ["development-tools", "api-bindings"]
 description = "A Rust library for fetching and downloading release binaries from multiple Git repositories (GitHub and Gitee) with semver version matching."
 edition = "2021"
 keywords = ["release", "dependency", "github", "gitee", "semver"]
 license = "MIT"
+name = "release-dep"
 repository = "https://github.com/drivercraft/release-dep"
 version = "0.1.0"
-
 
 [dependencies]
 anyhow = "1.0"

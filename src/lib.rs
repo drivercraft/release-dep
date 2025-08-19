@@ -6,7 +6,7 @@
 
 use std::{path::PathBuf, time::Duration};
 
-use anyhow::{Result, bail};
+use anyhow::{bail, Result};
 use reqwest::Client;
 pub use semver::Version;
 use semver::VersionReq;
